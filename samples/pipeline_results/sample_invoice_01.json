@@ -1,0 +1,50 @@
+{
+  "invoice_number": "INV-0034",
+  "invoice_date": "2026-06-15",
+  "vendor_name": "Al-Karam Traders",
+  "line_items": [
+    {
+      "description": "Panadol Extra 20s (Box)",
+      "quantity": 10,
+      "unit_price": 120.0,
+      "amount": 1200.0
+    },
+    {
+      "description": "Disprin 10s (Box)",
+      "quantity": 20,
+      "unit_price": 45.0,
+      "amount": 900.0
+    },
+    {
+      "description": "Surgical Mask (Box of 50)",
+      "quantity": 5,
+      "unit_price": 350.0,
+      "amount": 1750.0
+    },
+    {
+      "description": "Hand Sanitizer 500ml",
+      "quantity": 15,
+      "unit_price": 280.0,
+      "amount": 4200.0
+    }
+  ],
+  "subtotal": 8050.0,
+  "tax": 402.5,
+  "total": 8452.5,
+  "field_confidence": {
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "vendor_name": "high",
+    "line_items": "high",
+    "subtotal": "high",
+    "tax": "high",
+    "total": "high"
+  },
+  "needs_review": false,
+  "review_reasons": [],
+  "_meta": {
+    "model": "gemini-flash-latest",
+    "input_tokens": 1479,
+    "output_tokens": 418
+  }
+}

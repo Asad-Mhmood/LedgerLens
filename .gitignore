@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+.env
+output/
+errors/
+processed/
+logs/
+invoices_in/*
+!invoices_in/.gitkeep

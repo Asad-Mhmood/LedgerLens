@@ -1,0 +1,68 @@
+{
+  "invoice_number": "51109338",
+  "invoice_date": "2013-04-13",
+  "vendor_name": "Andrews, Kirby and Valdez",
+  "line_items": [
+    {
+      "description": "CLEARANCE! Fast Dell Desktop Computer PC DUAL CORE WINDOWS 10 4/8/16GB RAM",
+      "quantity": 3,
+      "unit_price": 209.0,
+      "amount": 627.0
+    },
+    {
+      "description": "HP T520 Thin Client Computer AMD GX-212JC 1.2GHz 4GB RAM TESTED !!READ BELOW!!",
+      "quantity": 5,
+      "unit_price": 37.75,
+      "amount": 188.75
+    },
+    {
+      "description": "gaming pc desktop computer",
+      "quantity": 1,
+      "unit_price": 400.0,
+      "amount": 400.0
+    },
+    {
+      "description": "12-Core Gaming Computer Desktop PC Tower Affordable GAMING PC 8GB AMD Vega RGB",
+      "quantity": 3,
+      "unit_price": 464.89,
+      "amount": 1394.67
+    },
+    {
+      "description": "Custom Build Dell Optiplex 9020 MT i5-4570 3.20GHz Desktop Computer PC",
+      "quantity": 5,
+      "unit_price": 221.99,
+      "amount": 1109.95
+    },
+    {
+      "description": "Dell Optiplex 990 MT Computer PC Quad Core i7 3.4GHz 16GB 2TB HD Windows 10 Pro",
+      "quantity": 4,
+      "unit_price": 269.95,
+      "amount": 1079.8
+    },
+    {
+      "description": "Dell Core 2 Duo Desktop Computer | Windows XP Pro | 4GB | 500GB",
+      "quantity": 5,
+      "unit_price": 168.0,
+      "amount": 840.0
+    }
+  ],
+  "subtotal": 5640.17,
+  "tax": 564.02,
+  "total": 6204.19,
+  "field_confidence": {
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "vendor_name": "high",
+    "line_items": "high",
+    "subtotal": "high",
+    "tax": "high",
+    "total": "high"
+  },
+  "needs_review": false,
+  "review_reasons": [],
+  "_meta": {
+    "model": "gemini-flash-latest",
+    "input_tokens": 1469,
+    "output_tokens": 691
+  }
+}

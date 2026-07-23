@@ -1,0 +1,56 @@
+{
+  "invoice_number": "72128555",
+  "invoice_date": "2013-12-25",
+  "vendor_name": "Obrien Group",
+  "line_items": [
+    {
+      "description": "Fatawa Islamiyah (Islamic Verdicts) (8 Volume Set)",
+      "quantity": 2,
+      "unit_price": 99.9,
+      "amount": 199.8
+    },
+    {
+      "description": "Sasinowski M-Legacy Of Ra BOOK NEW",
+      "quantity": 1,
+      "unit_price": 19.4,
+      "amount": 19.4
+    },
+    {
+      "description": "Time Life Books: The Old West Series ~ Complete 26 Volumes + Master Index mn853",
+      "quantity": 3,
+      "unit_price": 139.95,
+      "amount": 419.85
+    },
+    {
+      "description": "Tumbling by Caela Carter",
+      "quantity": 3,
+      "unit_price": 4.49,
+      "amount": 13.47
+    },
+    {
+      "description": "How to Win Friends & Influence People",
+      "quantity": 2,
+      "unit_price": 6.62,
+      "amount": 13.24
+    }
+  ],
+  "subtotal": 665.76,
+  "tax": 66.58,
+  "total": 732.34,
+  "field_confidence": {
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "vendor_name": "high",
+    "line_items": "high",
+    "subtotal": "high",
+    "tax": "high",
+    "total": "high"
+  },
+  "needs_review": false,
+  "review_reasons": [],
+  "_meta": {
+    "model": "gemini-flash-latest",
+    "input_tokens": 1469,
+    "output_tokens": 480
+  }
+}

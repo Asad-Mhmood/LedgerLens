@@ -1,0 +1,38 @@
+{
+  "invoice_number": "99314100",
+  "invoice_date": "2014-06-25",
+  "vendor_name": "Michael, Farrell and Lee",
+  "line_items": [
+    {
+      "description": "Real Madrid Inflatable Chair (SG16136)",
+      "quantity": 5,
+      "unit_price": 43.95,
+      "amount": 219.75
+    },
+    {
+      "description": "60 Inches Marble Dinning Table Top Inlay Work Lawn Table with Multi Color Stones",
+      "quantity": 1,
+      "unit_price": 5756.0,
+      "amount": 5756.0
+    }
+  ],
+  "subtotal": 5975.75,
+  "tax": 597.58,
+  "total": 6573.33,
+  "field_confidence": {
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "vendor_name": "high",
+    "line_items": "high",
+    "subtotal": "high",
+    "tax": "high",
+    "total": "high"
+  },
+  "needs_review": false,
+  "review_reasons": [],
+  "_meta": {
+    "model": "gemini-flash-latest",
+    "input_tokens": 1469,
+    "output_tokens": 324
+  }
+}
