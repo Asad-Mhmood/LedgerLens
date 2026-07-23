@@ -1,0 +1,14 @@
+{
+  "invoice_number": "74589240",
+  "invoice_date": "2013-12-08",
+  "vendor_name": "Hall-Boyd",
+  "line_items": [
+    {"description": "3D Printed Mat Vortex Illusion Living room Rug Carpet Floors Doors Round Mat", "quantity": 3, "unit_price": 11.63, "amount": 34.89},
+    {"description": "New Golden Brown Oriental Rug 4X6 Oushak Chobi Floral Hand-Knotted Foyer Carpet", "quantity": 5, "unit_price": 232.65, "amount": 1163.25},
+    {"description": "YILONG 5.5'x8' Handknotted Silk Area Rugs Home Decor Classic Blue Carpet 0790", "quantity": 1, "unit_price": 10560.00, "amount": 10560.00},
+    {"description": "Pretty Woman Small Large Long Floor Carpet Area Rugs Various Size Soft Rug", "quantity": 1, "unit_price": 36.30, "amount": 36.30}
+  ],
+  "subtotal": 11794.44,
+  "tax": 1179.44,
+  "total": 12973.88
+}

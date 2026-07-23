@@ -10,6 +10,7 @@ backend/processed/
 backend/logs/
 backend/data/
 backend/.pytest_cache/
+backend/eval/results/
 backend/invoices_in/*
 !backend/invoices_in/.gitkeep
 

@@ -1,0 +1,15 @@
+{
+  "invoice_number": "12847181",
+  "invoice_date": "2012-03-03",
+  "vendor_name": "Fitzpatrick and Sons",
+  "line_items": [
+    {"description": "HP Desktop Computer PC Core i5 16GB 2TB HD 256GB SSD 22\" LCD Windows 10", "quantity": 4, "unit_price": 139.95, "amount": 559.80},
+    {"description": "CUSTOM BUILT AMD RYZEN THREADRIPPER GAMING COMPUTER , 32 GB RAM,", "quantity": 3, "unit_price": 1400.00, "amount": 4200.00},
+    {"description": "Fast Dell Optiplex Desktop PC Computer Dual Core 3.4Ghz 8GB 1TB Win 10 Pro WIFI", "quantity": 1, "unit_price": 217.00, "amount": 217.00},
+    {"description": "Dell Optiplex 790 Computer i7 @ 3.40 Ghz Quad Core 250GB 4GB Working", "quantity": 3, "unit_price": 159.99, "amount": 479.97},
+    {"description": "Vintage Microsolutions Pentium 133mhz Desktop Tower PC Windows 95 5.25 Floppy", "quantity": 2, "unit_price": 390.00, "amount": 780.00}
+  ],
+  "subtotal": 6236.77,
+  "tax": 623.68,
+  "total": 6860.45
+}

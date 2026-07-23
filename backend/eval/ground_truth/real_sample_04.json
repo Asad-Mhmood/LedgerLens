@@ -1,0 +1,17 @@
+{
+  "invoice_number": "11580833",
+  "invoice_date": "2019-11-24",
+  "vendor_name": "Wood, Simpson and Summers",
+  "line_items": [
+    {"description": "Dell Optiplex SFF Desktop Computer Windows 10 4GB 160GB", "quantity": 1, "unit_price": 89.99, "amount": 89.99},
+    {"description": "Dell Desktop Computer Intel Core 2 Duo 8GB 1TB HD Windows 10 PC 22\" LCD Wifi", "quantity": 3, "unit_price": 69.95, "amount": 209.85},
+    {"description": "HP 6200 Pro Core i7 3.4GHz Quad Core 16GB 500GB Computer", "quantity": 5, "unit_price": 256.68, "amount": 1283.40},
+    {"description": "Vintage Microsolutions Pentium 133mhz Desktop Tower PC Windows 95 5.25 Floppy", "quantity": 3, "unit_price": 390.00, "amount": 1170.00},
+    {"description": "Dell OptiPlex 7060 SFF Computer, 8th Gen Core i5, 8GB DDR4, New 240GB SSD, DVD", "quantity": 4, "unit_price": 202.50, "amount": 810.00},
+    {"description": "Custom Gaming PC Computer FX-6300 3.5GHz 8GB RAM 128GB SSD 1 TB HDD RX 580 4GB", "quantity": 1, "unit_price": 449.99, "amount": 449.99},
+    {"description": "Custom Build HP Desktop Computer 16GB | 2TB | SSD | Windows 10 Windows 7 PC WiFi", "quantity": 2, "unit_price": 329.00, "amount": 658.00}
+  ],
+  "subtotal": 4671.23,
+  "tax": 467.12,
+  "total": 5138.35
+}
