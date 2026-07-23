@@ -1,10 +1,20 @@
-venv/
-__pycache__/
+# Backend (Python)
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
 *.pyc
-.env
-output/
-errors/
-processed/
-logs/
-invoices_in/*
-!invoices_in/.gitkeep
+backend/.env
+backend/output/
+backend/errors/
+backend/processed/
+backend/logs/
+backend/data/
+backend/.pytest_cache/
+backend/invoices_in/*
+!backend/invoices_in/.gitkeep
+
+# Frontend (Node / Next.js)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env*.local

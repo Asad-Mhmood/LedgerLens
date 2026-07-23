@@ -146,7 +146,7 @@ def process_file(client, file_path: Path, seen_keys: set, run_month: str) -> dic
         "invoice_number": data.get("invoice_number"),
         "total": data.get("total"),
         "review_reasons": data.get("review_reasons", []),
-        "processed_path": str(dest_path.relative_to(ROOT)),
+        "processed_path": dest_path.relative_to(ROOT).as_posix(),
         "input_tokens": meta.get("input_tokens"),
         "output_tokens": meta.get("output_tokens"),
         "extracted_data": data,
