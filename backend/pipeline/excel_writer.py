@@ -20,6 +20,7 @@ Usage:
 """
 import argparse
 import json
+import os
 import sys
 from datetime import date
 from pathlib import Path
@@ -31,6 +32,14 @@ from openpyxl.utils import get_column_letter
 ROOT = Path(__file__).resolve().parent.parent
 LOGS_DIR = ROOT / "logs"
 OUTPUT_DIR = ROOT / "output"
+
+# When set (e.g. to the deployed Render backend's URL), document hyperlinks
+# point at /api/documents/<path> on that host instead of a file:// URI to
+# local disk. A file:// link only works if the person opening the workbook
+# is on the same machine that ran the pipeline -- true for local CLI use,
+# never true once this runs as a deployed web service, since the exported
+# .xlsx is downloaded onto a different (the user's) machine.
+PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")
 
 YELLOW_FILL = PatternFill(start_color="FFF2CC", end_color="FFF2CC", fill_type="solid")
 RED_FILL = PatternFill(start_color="F4CCCC", end_color="F4CCCC", fill_type="solid")
@@ -72,11 +81,16 @@ def autosize_columns(ws, headers: list[str]):
         ws.column_dimensions[get_column_letter(col)].width = max(14, len(header) + 4)
 
 
+def document_url(processed_path: str) -> str:
+    if PUBLIC_BASE_URL:
+        return f"{PUBLIC_BASE_URL}/api/documents/{processed_path}"
+    return (ROOT / processed_path).resolve().as_uri()
+
+
 def add_document_hyperlink(ws, row: int, col: int, processed_path: str | None):
     cell = ws.cell(row=row, column=col, value="View Document" if processed_path else "")
     if processed_path:
-        abs_path = (ROOT / processed_path).resolve()
-        cell.hyperlink = abs_path.as_uri()
+        cell.hyperlink = document_url(processed_path)
         cell.font = LINK_FONT
 
 

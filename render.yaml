@@ -1,0 +1,23 @@
+services:
+  - name: ledgerlens-backend
+    type: web
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      # Get a free key at https://aistudio.google.com (no card required)
+      - key: GEMINI_API_KEY
+        sync: false
+      # Comma-separated allowed frontend origins, e.g.
+      # https://ledgerlens.vercel.app,http://localhost:3000
+      # Update this after the Vercel frontend is deployed.
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # This service's own public URL, e.g. https://ledgerlens-backend.onrender.com
+      # Needed so Excel document hyperlinks work when the exported file is
+      # opened on someone else's machine. Fill in after the first deploy,
+      # once Render has assigned this service's URL.
+      - key: PUBLIC_BASE_URL
+        sync: false

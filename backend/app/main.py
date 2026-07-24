@@ -16,6 +16,7 @@ persists across requests via a small JSON file (data/seen_keys.json) instead.
 """
 import io
 import json
+import os
 import shutil
 import sys
 import time
@@ -46,9 +47,14 @@ SEEN_KEYS_PATH = DATA_DIR / "seen_keys.json"
 
 app = FastAPI(title="LedgerLens API")
 
+# Comma-separated list, e.g. "https://ledgerlens.vercel.app,http://localhost:3000".
+# Falls back to localhost so local dev keeps working with no env var set.
+_allowed_origins = os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000")
+ALLOWED_ORIGINS = [origin.strip() for origin in _allowed_origins.split(",") if origin.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
     expose_headers=["Content-Disposition"],
