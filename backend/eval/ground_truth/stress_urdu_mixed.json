@@ -1,0 +1,15 @@
+{
+  "invoice_number": "INV-2026-0091",
+  "invoice_date": "2026-07-15",
+  "vendor_name": "Al-Karam Traders",
+  "line_items": [
+    {"description": "Panadol Extra 20s", "quantity": 12, "unit_price": 145.00, "amount": 1740.00},
+    {"description": "Disprin 10s", "quantity": 25, "unit_price": 52.00, "amount": 1300.00},
+    {"description": "Surgical Mask Box of 50", "quantity": 8, "unit_price": 410.00, "amount": 3280.00},
+    {"description": "Hand Sanitizer 500ml", "quantity": 20, "unit_price": 295.00, "amount": 5900.00},
+    {"description": "Digital Thermometer", "quantity": 6, "unit_price": 850.00, "amount": 5100.00}
+  ],
+  "subtotal": 17320.00,
+  "tax": 2944.40,
+  "total": 20264.40
+}
