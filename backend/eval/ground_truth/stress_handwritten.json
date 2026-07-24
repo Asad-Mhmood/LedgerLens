@@ -1,0 +1,14 @@
+{
+  "invoice_number": "HW-2091",
+  "invoice_date": "2026-07-20",
+  "vendor_name": "Zubair Hardware Store",
+  "line_items": [
+    {"description": "Steel Hinges 4 inch", "quantity": 24, "unit_price": 45.00, "amount": 1080.00},
+    {"description": "Paint Brush Set", "quantity": 10, "unit_price": 120.00, "amount": 1200.00},
+    {"description": "PVC Pipe 1 inch (10ft)", "quantity": 15, "unit_price": 210.00, "amount": 3150.00},
+    {"description": "Door Lock Heavy Duty", "quantity": 8, "unit_price": 650.00, "amount": 5200.00}
+  ],
+  "subtotal": 10630.00,
+  "tax": 531.50,
+  "total": 11161.50
+}

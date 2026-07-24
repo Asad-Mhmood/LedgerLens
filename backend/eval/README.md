@@ -14,6 +14,15 @@ Evaluation benchmark set for `pipeline/eval.py`.
   rough capability signal (can the model handle RTL mixed-script layout and
   lakh formatting at all, does image degradation break it), not a
   substitute for real Pakistani samples.
+- `images/stress_handwritten.png` — one synthetic handwritten-style invoice
+  (`samples/generate_handwritten_test_invoice.py`), rendered in a
+  handwriting-style font (Segoe Print), English, clean digits. Handwritten
+  invoices are explicitly out of scope per `PROJECT_SPEC.md` (specifically
+  messy/informal Urdu shorthand) -- this exists only to answer "does clear
+  legible handwriting work at all," not to validate handwriting support.
+  **Font-rendered "handwriting" has none of real handwriting's stroke
+  variation, pen pressure, or inconsistency -- this is a best-case
+  simulation, not a real handwriting test.**
 - `ground_truth/` — hand-transcribed/hand-authored correct values for each
   invoice. For the `real_sample_*`/`sample_invoice_01` set, produced by
   independently reading each image (not by trusting the model's own output
