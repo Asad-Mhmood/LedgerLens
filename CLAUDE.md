@@ -140,3 +140,140 @@ publicly available synthetic OCR-training dataset (see
 samples are available. `eval/ground_truth/*.json` was hand-transcribed by
 independently reading each image, not derived from model output — treat
 that independence as load-bearing if you regenerate or extend the eval set.
+
+`backend/samples/generate_stress_test_invoices.py` and
+`generate_handwritten_test_invoice.py` generate additional synthetic images
+that probe specific gaps: mixed Urdu/English RTL text, lakh-style PKR digit
+grouping, 17% GST/NTN fields, simulated phone-photo degradation (skew/blur/
+noise), and font-rendered "handwriting". Their outputs land in
+`eval/images/` with matching hand-authored ground truth in
+`eval/ground_truth/` (`stress_urdu_mixed*`, `stress_handwritten`). Two
+implementation notes if you touch these generators:
+- The installed Nastaliq font (`Jameel Noori Nastaleeq.ttf`) renders as
+  blank glyphs through PIL/FreeType — it needs OpenType ligature shaping
+  PIL doesn't do. Use Arial for Urdu text instead (verified working).
+- Urdu/mixed-script strings must go through `arabic_reshaper.reshape()` then
+  `bidi.algorithm.get_display()` before `ImageDraw.text()` — PIL does not
+  shape or reorder RTL text itself.
+
+## Deployment
+
+**Live**: frontend on Vercel (`https://frontend-omega-pied-13.vercel.app`),
+backend on PythonAnywhere (`https://asad11k.pythonanywhere.com`). Both free
+tiers, no card on either account.
+
+### Platforms ruled out — don't re-attempt without new information
+
+- **Render** — rejected. Both the Blueprint flow (`render.yaml` at repo
+  root is a record of this attempt, **not used** in the live deployment)
+  and the manual "New Web Service" flow demanded a credit card despite
+  Render's advertised card-free free tier. Confirmed via Render's own
+  community forum as a known issue with Blueprint deploys specifically,
+  not something specific to this account — but it blocked the plain
+  "New Web Service" path too when actually tried.
+- **Hugging Face Spaces** — rejected. Docker SDK (required to run FastAPI)
+  now requires a paid PRO plan to create, even on a free personal account —
+  a recent HF policy change ("Spaces changed to paid" is an active
+  complaint thread on their own forum).
+
+### Backend: PythonAnywhere
+
+Free "Beginner" account, using their **ASGI hosting** (still a beta
+feature as of this writing) via the `pa` CLI tool, not their older
+WSGI-only web app config.
+
+**Critical gotcha, already fixed but worth understanding**: PythonAnywhere
+free accounts route all outbound internet through a whitelist proxy
+(`http://proxy.server:3128`), auto-injected as `http_proxy`/`https_proxy`
+env vars in interactive Bash consoles — but **not** automatically present
+in the ASGI-hosted website's process environment. Without it, every Gemini
+API call failed with `[Errno 101] Network is unreachable` (a raw OS routing
+failure, not an HTTP 403 — that's the tell that it's a missing-proxy issue,
+not a whitelist-content issue). Fixed by adding `HTTP_PROXY`, `HTTPS_PROXY`,
+`http_proxy`, `https_proxy` (all four, case variants) to `backend/.env` on
+the server. `httpx` (used internally by `google-genai`) respects these via
+`trust_env=True`, its default.
+
+**Initial setup** (already done; documented in case the account needs
+recreating):
+```bash
+# In a PythonAnywhere Bash console:
+git clone https://github.com/Asad-Mhmood/LedgerLens.git
+mkvirtualenv ledgerlens --python=python3.11
+pip install -r ~/LedgerLens/backend/requirements.txt
+pip install --upgrade pythonanywhere   # the `pa` CLI
+
+# Create an API token first: Account page -> API Token tab -> Create a new
+# API token, THEN start a *new* console (tokens aren't visible in consoles
+# opened before the token existed) before running `pa website create`.
+
+cat > ~/LedgerLens/backend/.env << 'EOF'
+GEMINI_API_KEY=<your key>
+ALLOWED_ORIGINS=https://frontend-omega-pied-13.vercel.app,http://localhost:3000
+PUBLIC_BASE_URL=https://asad11k.pythonanywhere.com
+HTTP_PROXY=http://proxy.server:3128
+HTTPS_PROXY=http://proxy.server:3128
+http_proxy=http://proxy.server:3128
+https_proxy=http://proxy.server:3128
+EOF
+
+pa website create --domain asad11k.pythonanywhere.com --command \
+  '/home/asad11k/.virtualenvs/ledgerlens/bin/uvicorn --app-dir /home/asad11k/LedgerLens/backend/app --uds ${DOMAIN_SOCKET} main:app'
+```
+
+**Redeploying backend changes**:
+```bash
+# In a PythonAnywhere Bash console:
+cd ~/LedgerLens && git pull
+workon ledgerlens && pip install -r backend/requirements.txt  # if deps changed
+pa website reload --domain asad11k.pythonanywhere.com
+```
+
+**Storage note**: unlike Render's free tier (ephemeral disk, wiped on every
+restart), PythonAnywhere gives a real persistent home directory — this is
+why we ended up here partly by necessity, but it's also a genuine win:
+`processed/`, `errors/`, and `data/seen_keys.json` (duplicate detection)
+survive restarts, not just live sessions.
+
+### Frontend: Vercel
+
+Deployed via the Vercel CLI (already authenticated in this environment as
+of this writing — check with `vercel whoami`).
+
+```bash
+cd frontend
+vercel link --yes                                    # one-time, creates .vercel/project.json
+echo "https://asad11k.pythonanywhere.com" | vercel env add NEXT_PUBLIC_API_BASE_URL production
+vercel --prod                                         # deploy
+```
+
+`NEXT_PUBLIC_API_BASE_URL` is inlined at **build time** (Next.js
+convention for `NEXT_PUBLIC_*` vars) — it must be set in the Vercel
+project before running `vercel --prod`, not just in a local `.env` file,
+since Vercel builds remotely from uploaded source.
+
+**Redeploying frontend changes**: `cd frontend && vercel --prod`. No other
+steps needed unless env vars changed.
+
+### Environment variables reference
+
+| Variable | Set where | Purpose |
+|---|---|---|
+| `GEMINI_API_KEY` | `backend/.env` (local + PythonAnywhere) | Gemini API auth, never commit |
+| `ALLOWED_ORIGINS` | `backend/.env` | Comma-separated CORS allowlist; must include the live Vercel URL |
+| `PUBLIC_BASE_URL` | `backend/.env` (PythonAnywhere only) | Backend's own public URL — makes Excel document hyperlinks resolve correctly when the exported file is opened on someone else's machine (see `excel_writer.py`'s `PUBLIC_BASE_URL`) |
+| `HTTP_PROXY` / `HTTPS_PROXY` / `http_proxy` / `https_proxy` | `backend/.env` (PythonAnywhere only) | Routes outbound API calls through PythonAnywhere's free-tier whitelist proxy — omit for local dev, required in production |
+| `NEXT_PUBLIC_API_BASE_URL` | Vercel project env vars (production) + `frontend/.env.local` (dev) | Frontend's backend base URL, inlined at build time |
+
+### If deployment breaks
+
+- **Frontend can't reach backend / CORS errors**: check `ALLOWED_ORIGINS`
+  on PythonAnywhere includes the exact current Vercel URL (Vercel can
+  assign a new URL on some redeploys — check `vercel ls` or the dashboard),
+  then `pa website reload`.
+- **"Network is unreachable" from the backend**: the proxy env vars are
+  missing or the ASGI process wasn't reloaded after adding them — see the
+  gotcha above.
+- **Document links in Excel/UI 404**: `PUBLIC_BASE_URL` unset/wrong, or the
+  referenced file was in `processed/` on a since-recreated PythonAnywhere
+  account (storage is persistent but tied to that one account/filesystem).
